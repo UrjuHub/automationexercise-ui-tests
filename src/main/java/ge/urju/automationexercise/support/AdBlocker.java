@@ -1,18 +1,29 @@
 package ge.urju.automationexercise.support;
 
 import com.microsoft.playwright.BrowserContext;
+import ge.urju.automationexercise.config.Config;
 
-import java.util.regex.Pattern;
+import java.net.URI;
 
 public final class AdBlocker {
-    private static final Pattern AD_REQUESTS = Pattern.compile(
-            ".*(googlesyndication\\.com|doubleclick\\.net|googleadservices\\.com"
-                    + "|googletagservices\\.com|adservice\\.google\\.[a-z.]+).*");
 
     private AdBlocker() {
     }
 
     public static void install(BrowserContext context) {
-        context.route(AD_REQUESTS, route -> route.abort());
+        String siteHost = URI.create(Config.baseUrl()).getHost();
+        context.route("**/*", route -> {
+            String requestHost = URI.create(route.request().url()).getHost();
+            String type = route.request().resourceType();
+            boolean sameSite = requestHost == null
+                    || requestHost.equals(siteHost)
+                    || requestHost.endsWith("." + siteHost);
+            boolean heavy = type.equals("image") || type.equals("font") || type.equals("media");
+            if (sameSite && !heavy) {
+                route.resume();
+            } else {
+                route.abort();
+            }
+        });
     }
 }
