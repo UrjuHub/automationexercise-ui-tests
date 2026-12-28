@@ -7,6 +7,7 @@ import com.microsoft.playwright.Playwright;
 import com.microsoft.playwright.assertions.PlaywrightAssertions;
 import ge.urju.automationexercise.config.Config;
 import ge.urju.automationexercise.factory.BrowserFactory;
+import ge.urju.automationexercise.support.AdBlocker;
 import io.qameta.allure.Allure;
 import org.testng.ITestResult;
 import org.testng.annotations.AfterClass;
@@ -33,6 +34,7 @@ public abstract class BaseTest {
     public void openPage() {
         context = browser.newContext(new Browser.NewContextOptions().setViewportSize(1440, 900));
         context.setDefaultTimeout(Config.timeoutMs());
+        AdBlocker.install(context);
         page = context.newPage();
     }
 
