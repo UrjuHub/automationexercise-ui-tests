@@ -1,6 +1,7 @@
 package ge.urju.automationexercise.steps;
 
 import com.microsoft.playwright.Page;
+import com.microsoft.playwright.options.LoadState;
 import ge.urju.automationexercise.pages.ProductsPage;
 import io.qameta.allure.Step;
 
@@ -21,6 +22,32 @@ public class ProductsSteps {
     public ProductsSteps verifyPageIsOpen() {
         assertThat(page).hasURL(Pattern.compile(".*/products$"));
         assertThat(productsPage.heading()).isVisible();
+        return this;
+    }
+
+    @Step("Search for {term}")
+    public ProductsSteps searchFor(String term) {
+        page.waitForLoadState(LoadState.DOMCONTENTLOADED);
+        productsPage.searchInput().fill(term);
+        productsPage.searchButton().click();
+        return this;
+    }
+
+    @Step("Verify the Searched Products heading is shown")
+    public ProductsSteps verifySearchResultsHeading() {
+        assertThat(productsPage.searchedProductsHeading()).isVisible();
+        return this;
+    }
+
+    @Step("Verify the product {name} is listed")
+    public ProductsSteps verifyProductListed(String name) {
+        assertThat(productsPage.productName(name)).hasCount(1);
+        return this;
+    }
+
+    @Step("Verify no products are listed")
+    public ProductsSteps verifyNoProductsListed() {
+        assertThat(productsPage.productCards()).hasCount(0);
         return this;
     }
 }
