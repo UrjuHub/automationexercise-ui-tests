@@ -14,4 +14,25 @@ public class ProductsPage {
     public Locator heading() {
         return page.getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName("All Products"));
     }
+
+    public Locator searchedProductsHeading() {
+        return page.getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName("Searched Products"));
+    }
+
+    public Locator searchInput() {
+        return page.locator("#search_product");
+    }
+
+    public Locator searchButton() {
+        return page.locator("#submit_search");
+    }
+
+    public Locator productCards() {
+        return page.locator(".features_items .product-image-wrapper");
+    }
+
+    public Locator productName(String name) {
+        return page.locator(".features_items .productinfo")
+                .getByText(name, new Locator.GetByTextOptions().setExact(true));
+    }
 }

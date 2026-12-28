@@ -1,6 +1,7 @@
 package ge.urju.automationexercise.steps;
 
 import com.microsoft.playwright.Page;
+import com.microsoft.playwright.options.WaitUntilState;
 import ge.urju.automationexercise.config.Config;
 import ge.urju.automationexercise.pages.HomePage;
 import io.qameta.allure.Step;
@@ -20,7 +21,8 @@ public class HomeSteps {
 
     @Step("Open the home page")
     public HomeSteps open() {
-        page.navigate(Config.baseUrl());
+        page.navigate(Config.baseUrl(),
+                new Page.NavigateOptions().setWaitUntil(WaitUntilState.DOMCONTENTLOADED));
         return this;
     }
 

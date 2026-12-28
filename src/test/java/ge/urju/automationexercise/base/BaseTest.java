@@ -40,12 +40,22 @@ public abstract class BaseTest {
 
     @AfterMethod(alwaysRun = true)
     public void closePage(ITestResult result) {
-        if (result.getStatus() == ITestResult.FAILURE && page != null) {
-            byte[] screenshot = page.screenshot(new Page.ScreenshotOptions().setFullPage(true));
-            Allure.addAttachment("Failure screenshot", "image/png", new ByteArrayInputStream(screenshot), "png");
-        }
-        if (context != null) {
-            context.close();
+        try {
+            if (result.getStatus() == ITestResult.FAILURE && page != null) {
+                System.out.println("[Failure] " + result.getName() + " url=" + page.url());
+                try {
+                    byte[] screenshot = page.screenshot(
+                            new Page.ScreenshotOptions().setFullPage(true).setTimeout(5000));
+                    Allure.addAttachment("Failure screenshot", "image/png",
+                            new ByteArrayInputStream(screenshot), "png");
+                } catch (RuntimeException e) {
+                    System.out.println("[Failure] screenshot skipped: " + e.getClass().getSimpleName());
+                }
+            }
+        } finally {
+            if (context != null) {
+                context.close();
+            }
         }
     }
 
