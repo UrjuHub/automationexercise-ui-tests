@@ -25,6 +25,7 @@ This is a personal learning project. All tests run against a public practice sit
 | Catalog | Categories and brands are shown, filter by category, filter by brand | TC-CATALOG-01 to 03 |
 | Product details | Product information, purchase controls | TC-PRODUCT-01 to 02 |
 | Cart | Empty cart, add from list, add from details with quantity, two products, remove | TC-CART-01 to 05 |
+| Authentication | Register and delete account, login, incorrect login, logout, existing email | TC-AUTH-01 to 05 |
 
 All test cases are described in [docs/test-cases.md](docs/test-cases.md).
 
@@ -36,6 +37,7 @@ src
 │   ├── java/ge/urju/automationexercise
 │   │   ├── config      Reads settings from config.properties and -D options
 │   │   ├── factory     Creates the browser (chromium, firefox, webkit)
+│   │   ├── model       Test data classes, for example TestUser
 │   │   ├── pages       Page objects: locators only
 │   │   ├── steps       Reusable user actions and checks, with @Step for Allure
 │   │   └── support     Helpers, for example request blocking
@@ -107,7 +109,7 @@ Defaults are in `src/main/resources/config.properties`:
 | `base.url` | `https://automationexercise.com` | Site under test |
 | `browser` | `chromium` | `chromium`, `firefox` or `webkit` |
 | `headless` | `true` | Run without a browser window |
-| `timeout.ms` | `15000` | Default wait time in milliseconds |
+| `timeout.ms` | `45000` | Default wait time in milliseconds |
 
 Any key can be overridden from the command line, for example `-Dtimeout.ms=30000`.
 
@@ -127,15 +129,17 @@ On a failure, a full-page screenshot is attached to the test.
 
 ## Notes
 
-- **Ads and heavy resources are blocked.** The site shows third-party ads (for example a Google vignette) that cover the page and break clicks, and slow page loads made tests flaky.
-  The browser context therefore blocks all requests outside the site's own domain, and also images, fonts and media.
-  Failure screenshots do not show images because of this.
-- **Test data.** Only fake data is used. No real personal data and no real payment cards.
+- **Ads and heavy resources are blocked.** The site shows third-party ads (for example a Google vignette) that cover the page and break clicks.
+  The browser context therefore blocks all requests outside the site's own domain, and also images and fonts that have a common file extension.
+  Requests to the site itself are not intercepted, which keeps the browser fast.
+  Failure screenshots may not show some images because of this.
+- **The practice site can be slow.** It sometimes answers a page request after many seconds, and a few runs showed failures at the default 15 seconds that disappeared with a longer wait.
+  The default timeout is therefore 45 seconds. A passing test is not slower because of this; only a real failure takes longer to report.
+- **Test data.** Only fake data is used. No real personal data and no real payment cards. Each authentication test creates a user with a unique `@example.com` email and deletes the account at the end.
 - **Isolation.** Every test starts in a fresh browser context, so tests do not depend on each other. The cart is stored in the browser session, so every test starts with an empty cart.
 
 ## Planned
 
-- Registration, login, logout and account deletion with unique fake emails
 - Negative login scenarios
 - Full order flow with fake data
 - Contact form with file upload
