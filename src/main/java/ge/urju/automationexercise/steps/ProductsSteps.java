@@ -62,4 +62,11 @@ public class ProductsSteps {
         productsPage.viewProductLink(name).click();
         return new ProductDetailsSteps(page);
     }
+
+    @Step("Add {name} to the cart")
+    public CartSteps addToCart(String name) {
+        productsPage.productCard(name).hover();
+        productsPage.addToCartButton(name).click();
+        return new CartSteps(page).verifyAddedPopupVisible();
+    }
 }

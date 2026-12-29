@@ -8,9 +8,11 @@ import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertTha
 
 public class ProductDetailsSteps {
 
+    private final Page page;
     private final ProductDetailsPage detailsPage;
 
     public ProductDetailsSteps(Page page) {
+        this.page = page;
         this.detailsPage = new ProductDetailsPage(page);
     }
 
@@ -55,5 +57,17 @@ public class ProductDetailsSteps {
         assertThat(detailsPage.quantityInput()).isVisible();
         assertThat(detailsPage.addToCartButton()).isVisible();
         return this;
+    }
+
+    @Step("Set quantity to {quantity}")
+    public ProductDetailsSteps setQuantity(int quantity) {
+        detailsPage.quantityInput().fill(String.valueOf(quantity));
+        return this;
+    }
+
+    @Step("Add the product to the cart")
+    public CartSteps addToCart() {
+        detailsPage.addToCartButton().click();
+        return new CartSteps(page).verifyAddedPopupVisible();
     }
 }
