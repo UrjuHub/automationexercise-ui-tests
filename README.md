@@ -99,7 +99,7 @@ Defaults are in `src/main/resources/config.properties`:
 |-----|---------|---------|
 | `base.url` | `https://automationexercise.com` | Site under test |
 | `browser` | `chromium` | `chromium`, `firefox` or `webkit` |
-| `headless` | `false` | Run without a browser window |
+| `headless` | `true` | Run without a browser window |
 | `timeout.ms` | `15000` | Default wait time in milliseconds |
 
 Any key can be overridden from the command line, for example `-Dtimeout.ms=30000`.
