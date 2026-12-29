@@ -54,8 +54,9 @@ public abstract class BaseTest {
                 }
             }
         } finally {
-            if (context != null) {
+            try {
                 context.close();
+            } catch (RuntimeException ignored) {
             }
         }
     }
