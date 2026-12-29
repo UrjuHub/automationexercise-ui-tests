@@ -83,3 +83,47 @@ Site: https://automationexercise.com (practice website, guest user only)
 | 2 | Look for the purchase button | | The "Add to cart" button is visible |
 
 **Note:** the product page is opened from the Products page, so TC-PRODUCT-01 and TC-PRODUCT-02 also confirm that the "View Product" link works.
+
+## Cart
+
+### TC-CART-01: The empty cart shows a message
+**Precondition:** The home page is open and nothing was added to the cart.
+
+| # | Step | Test data | Expected result |
+|---|---|---|---|
+| 1 | Click "Cart" in the header | | The message "Cart is empty!" is shown |
+
+### TC-CART-02: Add a product from the product list
+**Precondition:** The Products page is open.
+
+| # | Step | Test data | Expected result |
+|---|---|---|---|
+| 1 | Click "Add to cart" on a product | Blue Top | A popup "Added!" is shown |
+| 2 | Click "View Cart" in the popup | | The cart page is open |
+| 3 | Check the cart | | "Blue Top" is in the cart with quantity 1 |
+
+### TC-CART-03: Add a product from the details page with a quantity
+**Precondition:** The product details page is open.
+
+| # | Step | Test data | Expected result |
+|---|---|---|---|
+| 1 | Set the quantity and click "Add to cart" | Blue Top, quantity 3 | A popup "Added!" is shown |
+| 2 | Click "View Cart" in the popup | | The cart page is open |
+| 3 | Check the cart | | "Blue Top" has quantity 3 and total "Rs. 1500" |
+
+### TC-CART-04: Add two different products
+**Precondition:** The Products page is open.
+
+| # | Step | Test data | Expected result |
+|---|---|---|---|
+| 1 | Add the first product and click "Continue Shopping" | Blue Top | The popup closes |
+| 2 | Add the second product and click "View Cart" | Men Tshirt | The cart page is open |
+| 3 | Check the cart | | The cart has 2 rows: "Blue Top" and "Men Tshirt" |
+
+### TC-CART-05: Remove a product from the cart
+**Precondition:** "Blue Top" is in the cart and the cart page is open.
+
+| # | Step | Test data | Expected result |
+|---|---|---|---|
+| 1 | Click the delete button of the product | Blue Top | "Blue Top" is removed |
+| 2 | Check the cart | | The message "Cart is empty!" is shown |
