@@ -26,6 +26,7 @@ public abstract class BaseTest {
     @BeforeClass(alwaysRun = true)
     public void startBrowser() {
         playwright = Playwright.create();
+        playwright.selectors().setTestIdAttribute("data-qa");
         browser = BrowserFactory.launch(playwright, Config.browser(), Config.headless());
         PlaywrightAssertions.setDefaultAssertionTimeout(Config.timeoutMs());
     }
