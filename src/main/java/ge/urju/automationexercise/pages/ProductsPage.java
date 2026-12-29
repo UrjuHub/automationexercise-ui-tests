@@ -36,10 +36,16 @@ public class ProductsPage {
                 .getByText(name, new Locator.GetByTextOptions().setExact(true));
     }
 
+    public Locator productCard(String name) {
+        return productCards().filter(new Locator.FilterOptions()
+                .setHas(page.getByText(name, new Page.GetByTextOptions().setExact(true))));
+    }
+
+    public Locator addToCartButton(String name) {
+        return productCard(name).locator(".product-overlay .add-to-cart");
+    }
+
     public Locator viewProductLink(String name) {
-        return productCards()
-                .filter(new Locator.FilterOptions()
-                        .setHas(page.getByText(name, new Page.GetByTextOptions().setExact(true))))
-                .locator(".choose a");
+        return productCard(name).locator(".choose a");
     }
 }
