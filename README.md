@@ -24,6 +24,7 @@ This is a personal learning project. All tests run against a public practice sit
 | Product search | Full name, part of name, no results, letter case | TC-SEARCH-01 to 04 |
 | Catalog | Categories and brands are shown, filter by category, filter by brand | TC-CATALOG-01 to 03 |
 | Product details | Product information, purchase controls | TC-PRODUCT-01 to 02 |
+| Cart | Empty cart, add from list, add from details with quantity, two products, remove | TC-CART-01 to 05 |
 
 All test cases are described in [docs/test-cases.md](docs/test-cases.md).
 
@@ -83,6 +84,12 @@ Run without a visible browser window:
 mvn clean test "-Dheadless=true"
 ```
 
+Run with a visible browser window:
+
+```
+mvn clean test "-Dheadless=false"
+```
+
 Run in another browser:
 
 ```
@@ -124,11 +131,10 @@ On a failure, a full-page screenshot is attached to the test.
   The browser context therefore blocks all requests outside the site's own domain, and also images, fonts and media.
   Failure screenshots do not show images because of this.
 - **Test data.** Only fake data is used. No real personal data and no real payment cards.
-- **Isolation.** Every test starts in a fresh browser context, so tests do not depend on each other.
+- **Isolation.** Every test starts in a fresh browser context, so tests do not depend on each other. The cart is stored in the browser session, so every test starts with an empty cart.
 
 ## Planned
 
-- Cart
 - Registration, login, logout and account deletion with unique fake emails
 - Negative login scenarios
 - Full order flow with fake data
