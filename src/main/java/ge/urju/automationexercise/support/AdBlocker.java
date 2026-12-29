@@ -12,18 +12,16 @@ public final class AdBlocker {
 
     public static void install(BrowserContext context) {
         String siteHost = URI.create(Config.baseUrl()).getHost();
-        context.route("**/*", route -> {
-            String requestHost = URI.create(route.request().url()).getHost();
-            String type = route.request().resourceType();
-            boolean sameSite = requestHost == null
-                    || requestHost.equals(siteHost)
-                    || requestHost.endsWith("." + siteHost);
-            boolean heavy = type.equals("image") || type.equals("font") || type.equals("media");
-            if (sameSite && !heavy) {
-                route.resume();
-            } else {
-                route.abort();
-            }
-        });
+        context.route(url -> isThirdParty(url, siteHost), route -> route.abort());
+        context.route("**/*.{png,jpg,jpeg,gif,webp,svg,woff,woff2,ttf,eot}", route -> route.abort());
+    }
+
+    private static boolean isThirdParty(String url, String siteHost) {
+        try {
+            String host = URI.create(url).getHost();
+            return host != null && !host.equals(siteHost) && !host.endsWith("." + siteHost);
+        } catch (IllegalArgumentException e) {
+            return false;
+        }
     }
 }

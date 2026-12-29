@@ -19,4 +19,8 @@ public class HomePage {
     public Locator sectionHeading(String name) {
         return page.getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName(name));
     }
+
+    public Locator loggedInAs(String name) {
+        return page.locator("header#header").getByText("Logged in as " + name);
+    }
 }

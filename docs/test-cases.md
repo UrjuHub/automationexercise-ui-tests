@@ -127,3 +127,48 @@ Site: https://automationexercise.com (practice website, guest user only)
 |---|---|---|---|
 | 1 | Click the delete button of the product | Blue Top | "Blue Top" is removed |
 | 2 | Check the cart | | The message "Cart is empty!" is shown |
+
+## Authentication
+
+All tests create a new user with a unique fake email, so tests do not depend on each other. The account is deleted at the end of each test.
+
+### TC-AUTH-01: Register a new user and delete the account
+**Precondition:** The home page is open.
+
+| # | Step | Test data | Expected result |
+|---|---|---|---|
+| 1 | Click "Signup / Login", enter a name and an email in "New User Signup!" and click "Signup" | Unique fake name and email | The "Enter Account Information" form is shown |
+| 2 | Fill in the account information, address and mobile fields and click "Create Account" | Fake data | The "Account Created!" heading is shown |
+| 3 | Click "Continue" | | "Logged in as" with the user name is shown in the header |
+| 4 | Click "Delete Account" | | The "Account Deleted!" heading is shown |
+
+### TC-AUTH-02: Log in with correct credentials
+**Precondition:** A registered user exists and is logged out.
+
+| # | Step | Test data | Expected result |
+|---|---|---|---|
+| 1 | Enter the email and password in "Login to your account" and click "Login" | Registered user | "Logged in as" with the user name is shown |
+| 2 | Click "Delete Account" (cleanup) | | The "Account Deleted!" heading is shown |
+
+### TC-AUTH-03: Log in with incorrect credentials
+**Precondition:** The "Signup / Login" page is open.
+
+| # | Step | Test data | Expected result |
+|---|---|---|---|
+| 1 | Enter an email and a password that do not exist and click "Login" | Unknown fake email, any password | The message "Your email or password is incorrect!" is shown |
+
+### TC-AUTH-04: Log out
+**Precondition:** A registered user is logged in.
+
+| # | Step | Test data | Expected result |
+|---|---|---|---|
+| 1 | Click "Logout" | | The "Login to your account" page is shown |
+| 2 | Log in again and delete the account (cleanup) | Registered user | The "Account Deleted!" heading is shown |
+
+### TC-AUTH-05: Register with an existing email
+**Precondition:** A registered user exists and is logged out.
+
+| # | Step | Test data | Expected result |
+|---|---|---|---|
+| 1 | Enter any name and the already registered email in "New User Signup!" and click "Signup" | Existing email | The message "Email Address already exist!" is shown |
+| 2 | Log in and delete the account (cleanup) | Registered user | The "Account Deleted!" heading is shown |
