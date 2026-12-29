@@ -50,4 +50,16 @@ public class ProductsSteps {
         assertThat(productsPage.productCards()).hasCount(0);
         return this;
     }
+
+    @Step("Verify {expected} products are listed")
+    public ProductsSteps verifyProductCount(int expected) {
+        assertThat(productsPage.productCards()).hasCount(expected);
+        return this;
+    }
+
+    @Step("Open details of {name}")
+    public ProductDetailsSteps openProductDetails(String name) {
+        productsPage.viewProductLink(name).click();
+        return new ProductDetailsSteps(page);
+    }
 }

@@ -35,4 +35,11 @@ public class ProductsPage {
         return page.locator(".features_items .productinfo")
                 .getByText(name, new Locator.GetByTextOptions().setExact(true));
     }
+
+    public Locator viewProductLink(String name) {
+        return productCards()
+                .filter(new Locator.FilterOptions()
+                        .setHas(page.getByText(name, new Page.GetByTextOptions().setExact(true))))
+                .locator(".choose a");
+    }
 }
