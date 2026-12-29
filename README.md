@@ -22,6 +22,8 @@ This is a personal learning project. All tests run against a public practice sit
 |------|-------|------------|
 | Home page smoke | Page opens, navigation links are visible, Products link works | - |
 | Product search | Full name, part of name, no results, letter case | TC-SEARCH-01 to 04 |
+| Catalog | Categories and brands are shown, filter by category, filter by brand | TC-CATALOG-01 to 03 |
+| Product details | Product information, purchase controls | TC-PRODUCT-01 to 02 |
 
 All test cases are described in [docs/test-cases.md](docs/test-cases.md).
 
@@ -126,7 +128,6 @@ On a failure, a full-page screenshot is attached to the test.
 
 ## Planned
 
-- Category and brand filters, product details
 - Cart
 - Registration, login, logout and account deletion with unique fake emails
 - Negative login scenarios
