@@ -172,3 +172,45 @@ All tests create a new user with a unique fake email, so tests do not depend on 
 |---|---|---|---|
 | 1 | Enter any name and the already registered email in "New User Signup!" and click "Signup" | Existing email | The message "Email Address already exist!" is shown |
 | 2 | Log in and delete the account (cleanup) | Registered user | The "Account Deleted!" heading is shown |
+
+## Order
+
+Tests use the product "Blue Top" and fake data only. Registered users are deleted at the end of each test.
+
+### TC-ORDER-01: Guest sees the login prompt at checkout
+**Precondition:** The cart contains "Blue Top" and the user is not logged in.
+
+| # | Step | Test data | Expected result |
+|---|---|---|---|
+| 1 | Open the cart and click "Proceed To Checkout" | | A prompt with "Register / Login" is shown |
+| 2 | Click "Register / Login" in the prompt | | The "Login to your account" page is shown |
+
+### TC-ORDER-02: Place an order after registration
+**Precondition:** The home page is open.
+
+| # | Step | Test data | Expected result |
+|---|---|---|---|
+| 1 | Register a new user | Fake user | "Logged in as" with the user name is shown |
+| 2 | Add "Blue Top" to the cart, open the cart and click "Proceed To Checkout" | | "Address Details" and "Review Your Order" are shown |
+| 3 | Check the delivery address and the order review | Fake user | The address matches the user; the order contains "Blue Top" with "Rs. 500" |
+| 4 | Enter a comment and click "Place Order" | Comment text | The payment form is shown |
+| 5 | Fill in the card details and click "Pay and Confirm Order" | Fake test card | The "Order Placed!" heading and the confirmation message are shown |
+| 6 | Click "Delete Account" (cleanup) | | The "Account Deleted!" heading is shown |
+
+### TC-ORDER-03: Register while checking out
+**Precondition:** The cart contains "Blue Top" and the user is not logged in.
+
+| # | Step | Test data | Expected result |
+|---|---|---|---|
+| 1 | Open the cart, click "Proceed To Checkout", then "Register / Login" | | The login page is shown |
+| 2 | Register a new user | Fake user | "Logged in as" with the user name is shown |
+| 3 | Open the cart, click "Proceed To Checkout", place the order and pay | Fake user, fake test card | The "Order Placed!" heading and the confirmation message are shown |
+| 4 | Click "Delete Account" (cleanup) | | The "Account Deleted!" heading is shown |
+
+### TC-ORDER-04: Download the invoice after an order
+**Precondition:** A registered user has placed an order.
+
+| # | Step | Test data | Expected result |
+|---|---|---|---|
+| 1 | Click "Download Invoice" | | A non-empty file is downloaded |
+| 2 | Click "Delete Account" (cleanup) | | The "Account Deleted!" heading is shown |
