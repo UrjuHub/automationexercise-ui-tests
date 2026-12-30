@@ -2,6 +2,7 @@ package ge.urju.automationexercise.pages;
 
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
+import com.microsoft.playwright.options.AriaRole;
 
 public class CartPage {
 
@@ -34,4 +35,9 @@ public class CartPage {
     public Locator deleteButton(String productName) {
         return row(productName).locator(".cart_quantity_delete");
     }
+
+    public Locator proceedToCheckoutButton() {
+        return page.getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName("Proceed To Checkout"));
+    }
+
 }
