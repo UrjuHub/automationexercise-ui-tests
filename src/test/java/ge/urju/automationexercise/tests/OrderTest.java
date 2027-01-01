@@ -24,7 +24,11 @@ public class OrderTest extends BaseTest {
     private static final String PRICE = "Rs. 500";
 
     private void addProductToCart() {
-        
+        new HomeSteps(page).open()
+                .openProducts()
+                .verifyPageIsOpen()
+                .addToCart(PRODUCT)
+                .continueShopping();
     }
 
     private CheckoutSteps checkoutAndPay(TestUser user) {
