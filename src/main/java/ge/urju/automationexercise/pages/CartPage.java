@@ -37,7 +37,7 @@ public class CartPage {
     }
 
     public Locator proceedToCheckoutButton() {
-        return page.getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName("Proceed To Checkout"));
+        return page.getByText("Proceed To Checkout");
     }
 
 }
