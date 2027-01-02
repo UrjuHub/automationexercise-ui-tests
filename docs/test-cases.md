@@ -130,7 +130,7 @@ Site: https://automationexercise.com (practice website, guest user only)
 
 ## Authentication
 
-All tests create a new user with a unique fake email, so tests do not depend on each other. The account is deleted at the end of each test.
+Each test that needs a user creates one with a unique fake email, so tests do not depend on each other. The account is deleted during the test.
 
 ### TC-AUTH-01: Register a new user and delete the account
 **Precondition:** The home page is open.
@@ -172,6 +172,38 @@ All tests create a new user with a unique fake email, so tests do not depend on 
 |---|---|---|---|
 | 1 | Enter any name and the already registered email in "New User Signup!" and click "Signup" | Existing email | The message "Email Address already exist!" is shown |
 | 2 | Log in and delete the account (cleanup) | Registered user | The "Account Deleted!" heading is shown |
+
+### TC-AUTH-06: Log in with a registered email and a wrong password
+**Precondition:** A registered user exists and is logged out.
+
+| # | Step | Test data | Expected result |
+|---|---|---|---|
+| 1 | Enter the registered email and a wrong password and click "Login" | Registered email, wrong password | The message "Your email or password is incorrect!" is shown |
+| 2 | Log in with the correct password | Registered user | "Logged in as" with the user name is shown |
+| 3 | Click "Delete Account" (cleanup) | | The "Account Deleted!" heading is shown |
+
+### TC-AUTH-07: Log in to a deleted account
+**Precondition:** A user was registered and the account was deleted.
+
+| # | Step | Test data | Expected result |
+|---|---|---|---|
+| 1 | Open "Signup / Login", enter the email and password of the deleted account and click "Login" | Deleted user | The message "Your email or password is incorrect!" is shown |
+
+### TC-AUTH-08: Log in with an empty or malformed email
+**Precondition:** The "Signup / Login" page is open.
+
+| # | Step | Test data | Expected result |
+|---|---|---|---|
+| 1 | Enter the email and any password and click "Login" | Empty email, qa.user, qa.user@ | The form is not sent and the email field is focused as invalid |
+
+### TC-AUTH-09: Log in with an empty password
+**Precondition:** The "Signup / Login" page is open.
+
+| # | Step | Test data | Expected result |
+|---|---|---|---|
+| 1 | Enter an email, leave the password empty and click "Login" | Any fake email | The form is not sent and the password field is focused as invalid |
+
+**Note:** in TC-AUTH-08 and TC-AUTH-09 the browser validates the fields. The tests check which field is rejected and not the message text, because the text is different in each browser.
 
 ## Order
 
