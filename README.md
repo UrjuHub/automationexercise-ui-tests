@@ -27,6 +27,7 @@ This is a personal learning project. All tests run against a public practice sit
 | Cart | Empty cart, add from list, add from details with quantity, two products, remove | TC-CART-01 to 05 |
 | Authentication | Register and delete account, login, incorrect login, logout, existing email, negative login (wrong password, deleted account, invalid or empty fields) | TC-AUTH-01 to 09 |
 | Order | Login prompt at checkout, place order after registration, register while checking out, invoice download | TC-ORDER-01 to 04 |
+| Contact form | Submit with a file, cancel the confirmation, invalid or empty email | TC-CONTACT-01 to 03 |
 
 All test cases are described in [docs/test-cases.md](docs/test-cases.md).
 
@@ -38,7 +39,7 @@ src
 │   ├── java/ge/urju/automationexercise
 │   │   ├── config      Reads settings from config.properties and -D options
 │   │   ├── factory     Creates the browser (chromium, firefox, webkit)
-│   │   ├── model       Test data classes: TestUser, PaymentCard
+│   │   ├── model       Test data classes: TestUser, PaymentCard, ContactMessage
 │   │   ├── pages       Page objects: locators only
 │   │   ├── steps       Reusable user actions and checks, with @Step for Allure
 │   │   └── support     Helpers, for example request blocking
@@ -46,9 +47,11 @@ src
 │       ├── config.properties   Test settings
 │       └── allure.properties   Allure results location
 └── test
-    └── java/ge/urju/automationexercise
-        ├── base        BaseTest: browser and page lifecycle
-        └── tests       Test classes
+    ├── java/ge/urju/automationexercise
+    │   ├── base        BaseTest: browser and page lifecycle
+    │   └── tests       Test classes
+    └── resources
+        └── files       Files used for uploads
 docs
 └── test-cases.md       Test case descriptions
 ```
@@ -141,6 +144,5 @@ On a failure, a full-page screenshot is attached to the test.
 
 ## Planned
 
-- Contact form with file upload
 - UI and API hybrid checks
 - GitHub Actions pipeline
