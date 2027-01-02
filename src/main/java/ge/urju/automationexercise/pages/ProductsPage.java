@@ -31,6 +31,14 @@ public class ProductsPage {
         return page.locator(".features_items .product-image-wrapper");
     }
 
+    public Locator productNames() {
+        return page.locator(".features_items .productinfo p");
+    }
+
+    public Locator productPrices() {
+        return page.locator(".features_items .productinfo h2");
+    }
+
     public Locator productName(String name) {
         return page.locator(".features_items .productinfo")
                 .getByText(name, new Locator.GetByTextOptions().setExact(true));

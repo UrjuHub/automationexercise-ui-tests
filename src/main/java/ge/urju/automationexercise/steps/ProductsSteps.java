@@ -2,9 +2,11 @@ package ge.urju.automationexercise.steps;
 
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.LoadState;
+import ge.urju.automationexercise.model.Product;
 import ge.urju.automationexercise.pages.ProductsPage;
 import io.qameta.allure.Step;
 
+import java.util.List;
 import java.util.regex.Pattern;
 
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
@@ -54,6 +56,15 @@ public class ProductsSteps {
     @Step("Verify {expected} products are listed")
     public ProductsSteps verifyProductCount(int expected) {
         assertThat(productsPage.productCards()).hasCount(expected);
+        return this;
+    }
+
+    @Step("Verify the page shows exactly the expected products")
+    public ProductsSteps verifyProductsShown(List<Product> expected) {
+        assertThat(productsPage.productNames())
+                .hasText(expected.stream().map(Product::name).toArray(String[]::new));
+        assertThat(productsPage.productPrices())
+                .hasText(expected.stream().map(Product::price).toArray(String[]::new));
         return this;
     }
 
