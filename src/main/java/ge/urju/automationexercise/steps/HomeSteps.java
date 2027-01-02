@@ -51,4 +51,10 @@ public class HomeSteps {
         homePage.navigationLink("Products").click();
         return new ProductsSteps(page);
     }
+
+    @Step("Open Contact us from the navigation")
+    public ContactSteps openContactUs() {
+        homePage.navigationLink("Contact us").click();
+        return new ContactSteps(page);
+    }
 }

@@ -246,3 +246,34 @@ Tests use the product "Blue Top" and fake data only. Registered users are delete
 |---|---|---|---|
 | 1 | Click "Download Invoice" | | A non-empty file is downloaded |
 | 2 | Click "Delete Account" (cleanup) | | The "Account Deleted!" heading is shown |
+
+## Contact form
+
+Tests use fake data and the file `src/test/resources/files/contact-attachment.txt`.
+
+### TC-CONTACT-01: Submit the contact form with a file
+**Precondition:** The "Contact us" page is open.
+
+| # | Step | Test data | Expected result |
+|---|---|---|---|
+| 1 | Fill in the name, email, subject and message | Fake data | The fields are filled in |
+| 2 | Choose a file | contact-attachment.txt | The file name is shown in the file field |
+| 3 | Click "Submit" and press OK in the dialog | | The dialog text is "Press OK to proceed!" and the message "Success! Your details have been submitted successfully." is shown |
+| 4 | Click "Home" | | The home page with "Features Items" is shown |
+
+### TC-CONTACT-02: Cancel the confirmation dialog
+**Precondition:** The "Contact us" page is open.
+
+| # | Step | Test data | Expected result |
+|---|---|---|---|
+| 1 | Fill in the form and choose a file | Fake data, contact-attachment.txt | The form is filled in |
+| 2 | Click "Submit" and press Cancel in the dialog | | No success message is shown; the entered data and the file are kept |
+
+### TC-CONTACT-03: Submit the form with an empty or malformed email
+**Precondition:** The "Contact us" page is open.
+
+| # | Step | Test data | Expected result |
+|---|---|---|---|
+| 1 | Fill in the form and click "Submit" | Empty email, qa.contact | The email field is focused as invalid, no success message is shown and the entered data is kept |
+
+**Note:** the practice site does not send this form to the server. A script on the page shows the dialog and the success message. The tests therefore check that the file is attached and not that the server received it.
