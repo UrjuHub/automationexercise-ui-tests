@@ -11,7 +11,8 @@ This is a personal learning project. All tests run against a public practice sit
 |------|---------|
 | Java 17+ | Language |
 | Maven | Build and dependency management |
-| Playwright for Java | Browser automation |
+| Playwright for Java | Browser automation and API requests |
+| Gson | Reads JSON from the API |
 | TestNG | Test runner |
 | AssertJ | Assertions for plain values |
 | Allure | Test reports |
@@ -28,6 +29,7 @@ This is a personal learning project. All tests run against a public practice sit
 | Authentication | Register and delete account, login, incorrect login, logout, existing email, negative login (wrong password, deleted account, invalid or empty fields) | TC-AUTH-01 to 09 |
 | Order | Login prompt at checkout, place order after registration, register while checking out, invoice download | TC-ORDER-01 to 04 |
 | Contact form | Submit with a file, cancel the confirmation, invalid or empty email | TC-CONTACT-01 to 03 |
+| UI and API hybrid | Log in with an API account, check a registered user through the API, compare products and search results | TC-HYBRID-01 to 04 |
 
 All test cases are described in [docs/test-cases.md](docs/test-cases.md).
 
@@ -37,9 +39,10 @@ All test cases are described in [docs/test-cases.md](docs/test-cases.md).
 src
 ├── main
 │   ├── java/ge/urju/automationexercise
+│   │   ├── api         ApiClient: requests to the public API of the site
 │   │   ├── config      Reads settings from config.properties and -D options
 │   │   ├── factory     Creates the browser (chromium, firefox, webkit)
-│   │   ├── model       Test data classes: TestUser, PaymentCard, ContactMessage
+│   │   ├── model       Test data classes: TestUser, PaymentCard, ContactMessage, Product
 │   │   ├── pages       Page objects: locators only
 │   │   ├── steps       Reusable user actions and checks, with @Step for Allure
 │   │   └── support     Helpers, for example request blocking
@@ -59,8 +62,9 @@ docs
 The layers have one job each:
 
 - **Tests** describe a scenario and call steps.
-- **Steps** perform actions and checks using pages.
+- **Steps** perform actions and checks using pages or the API client.
 - **Pages** hold locators and nothing else.
+- **API client** sends requests and returns the JSON body.
 
 ## Requirements
 
@@ -144,5 +148,4 @@ On a failure, a full-page screenshot is attached to the test.
 
 ## Planned
 
-- UI and API hybrid checks
 - GitHub Actions pipeline
