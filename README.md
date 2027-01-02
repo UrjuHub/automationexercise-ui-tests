@@ -25,7 +25,7 @@ This is a personal learning project. All tests run against a public practice sit
 | Catalog | Categories and brands are shown, filter by category, filter by brand | TC-CATALOG-01 to 03 |
 | Product details | Product information, purchase controls | TC-PRODUCT-01 to 02 |
 | Cart | Empty cart, add from list, add from details with quantity, two products, remove | TC-CART-01 to 05 |
-| Authentication | Register and delete account, login, incorrect login, logout, existing email | TC-AUTH-01 to 05 |
+| Authentication | Register and delete account, login, incorrect login, logout, existing email, negative login (wrong password, deleted account, invalid or empty fields) | TC-AUTH-01 to 09 |
 | Order | Login prompt at checkout, place order after registration, register while checking out, invoice download | TC-ORDER-01 to 04 |
 
 All test cases are described in [docs/test-cases.md](docs/test-cases.md).
@@ -136,12 +136,11 @@ On a failure, a full-page screenshot is attached to the test.
   Failure screenshots may not show some images because of this.
 - **The practice site can be slow.** It sometimes answers a page request after many seconds, and a few runs showed failures at the default 15 seconds that disappeared with a longer wait.
   The default timeout is therefore 45 seconds. A passing test is not slower because of this; only a real failure takes longer to report.
-- **Test data.** Only fake data is used. No real personal data and no real payment cards. The payment card is a public test number. Each test that needs a user creates one with a unique `@example.com` email and deletes the account at the end.
+- **Test data.** Only fake data is used. No real personal data and no real payment cards. The payment card is a public test number. Each test that needs a user creates one with a unique `@example.com` email and deletes the account during the test.
 - **Isolation.** Every test starts in a fresh browser context, so tests do not depend on each other. The cart is stored in the browser session, so every test starts with an empty cart.
 
 ## Planned
 
-- Negative login scenarios
 - Contact form with file upload
 - UI and API hybrid checks
 - GitHub Actions pipeline

@@ -120,6 +120,19 @@ public class AuthSteps {
         return this;
     }
 
+    @Step("Verify the browser rejects the login email field")
+    public AuthSteps verifyLoginEmailRejected() {
+        // The browser moves focus to the invalid field only when it blocks the form
+        assertThat(loginPage.invalidLoginEmail()).isFocused();
+        return this;
+    }
+
+    @Step("Verify the browser rejects the login password field")
+    public AuthSteps verifyLoginPasswordRejected() {
+        assertThat(loginPage.invalidLoginPassword()).isFocused();
+        return this;
+    }
+
     @Step("Verify the existing email message is shown")
     public AuthSteps verifySignupErrorShown() {
         assertThat(loginPage.signupError()).isVisible();

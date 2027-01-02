@@ -24,6 +24,14 @@ public class LoginPage {
         return page.getByTestId("login-password");
     }
 
+    public Locator invalidLoginEmail() {
+        return page.locator("input[data-qa='login-email']:invalid");
+    }
+
+    public Locator invalidLoginPassword() {
+        return page.locator("input[data-qa='login-password']:invalid");
+    }
+
     public Locator loginButton() {
         return page.getByTestId("login-button");
     }
