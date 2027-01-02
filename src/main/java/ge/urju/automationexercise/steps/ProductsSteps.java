@@ -4,6 +4,7 @@ import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.LoadState;
 import ge.urju.automationexercise.model.Product;
 import ge.urju.automationexercise.pages.ProductsPage;
+import ge.urju.automationexercise.support.PageOpener;
 import io.qameta.allure.Step;
 
 import java.util.List;
@@ -70,7 +71,7 @@ public class ProductsSteps {
 
     @Step("Open details of {name}")
     public ProductDetailsSteps openProductDetails(String name) {
-        productsPage.viewProductLink(name).click();
+        PageOpener.openLink(page, productsPage.viewProductLink(name));
         return new ProductDetailsSteps(page);
     }
 

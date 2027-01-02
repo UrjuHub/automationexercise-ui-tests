@@ -3,6 +3,7 @@ package ge.urju.automationexercise.steps;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.LoadState;
 import ge.urju.automationexercise.pages.CatalogPage;
+import ge.urju.automationexercise.support.PageOpener;
 import io.qameta.allure.Step;
 
 import java.util.List;
@@ -35,13 +36,13 @@ public class CatalogSteps {
     public CatalogSteps openSubcategory(String category, String name) {
         page.waitForLoadState(LoadState.DOMCONTENTLOADED);
         catalogPage.categoryHeader(category).click();
-        catalogPage.subcategoryLink(category, name).click();
+        PageOpener.openLink(page, catalogPage.subcategoryLink(category, name));
         return this;
     }
 
     @Step("Open brand {brand}")
     public CatalogSteps openBrand(String brand) {
-        catalogPage.brandLink(brand).click();
+        PageOpener.openLink(page, catalogPage.brandLink(brand));
         return this;
     }
 

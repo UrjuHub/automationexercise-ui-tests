@@ -160,6 +160,6 @@ To view them, download the artifact, unpack it into `target/allure-results` and 
   Failure screenshots may not show some images because of this.
 - **The practice site can be slow.** It sometimes answers a page request after many seconds, and a few runs showed failures at the default 15 seconds that disappeared with a longer wait.
   The default timeout is therefore 45 seconds. A passing test is not slower because of this; only a real failure takes longer to report.
-- **The practice site can be overloaded.** If the home page returns a server error (HTTP 5xx), it is opened again, up to 3 attempts in total. Other failures are not retried.
+- **The practice site can be overloaded.** If a page opened by its address or a plain link returns a server error (HTTP 5xx), it is opened again, up to 3 attempts in total. Actions such as signup and payment, and other failures, are not retried.
 - **Test data.** Only fake data is used. No real personal data and no real payment cards. The payment card is a public test number. Each test that needs a user creates one with a unique `@example.com` email and deletes the account during the test.
 - **Isolation.** Every test starts in a fresh browser context, so tests do not depend on each other. The cart is stored in the browser session, so every test starts with an empty cart.

@@ -6,18 +6,21 @@ import ge.urju.automationexercise.pages.AccountConfirmationPage;
 import ge.urju.automationexercise.pages.HomePage;
 import ge.urju.automationexercise.pages.LoginPage;
 import ge.urju.automationexercise.pages.SignupPage;
+import ge.urju.automationexercise.support.PageOpener;
 import io.qameta.allure.Step;
 
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
 public class AuthSteps {
 
+    private final Page page;
     private final HomePage homePage;
     private final LoginPage loginPage;
     private final SignupPage signupPage;
     private final AccountConfirmationPage confirmationPage;
 
     public AuthSteps(Page page) {
+        this.page = page;
         this.homePage = new HomePage(page);
         this.loginPage = new LoginPage(page);
         this.signupPage = new SignupPage(page);
@@ -26,7 +29,7 @@ public class AuthSteps {
 
     @Step("Open the Signup / Login page")
     public AuthSteps openLoginPage() {
-        homePage.navigationLink("Signup / Login").click();
+        PageOpener.openLink(page, homePage.navigationLink("Signup / Login"));
         assertThat(loginPage.loginHeading()).isVisible();
         return this;
     }

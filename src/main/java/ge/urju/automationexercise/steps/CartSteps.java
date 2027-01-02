@@ -4,17 +4,20 @@ import com.microsoft.playwright.Page;
 import ge.urju.automationexercise.pages.AddToCartModal;
 import ge.urju.automationexercise.pages.CartPage;
 import ge.urju.automationexercise.pages.HomePage;
+import ge.urju.automationexercise.support.PageOpener;
 import io.qameta.allure.Step;
 
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
 public class CartSteps {
 
+    private final Page page;
     private final HomePage homePage;
     private final CartPage cartPage;
     private final AddToCartModal modal;
 
     public CartSteps(Page page) {
+        this.page = page;
         this.homePage = new HomePage(page);
         this.cartPage = new CartPage(page);
         this.modal = new AddToCartModal(page);
@@ -35,13 +38,13 @@ public class CartSteps {
 
     @Step("Open the cart from the popup")
     public CartSteps viewCartFromPopup() {
-        modal.viewCartLink().click();
+        PageOpener.openLink(page, modal.viewCartLink());
         return this;
     }
 
     @Step("Open the cart from the header")
     public CartSteps openFromHeader() {
-        homePage.navigationLink("Cart").click();
+        PageOpener.openLink(page, homePage.navigationLink("Cart"));
         return this;
     }
 

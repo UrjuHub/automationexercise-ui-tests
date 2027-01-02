@@ -11,6 +11,7 @@ import ge.urju.automationexercise.pages.LoginPage;
 import ge.urju.automationexercise.pages.LoginPromptModal;
 import ge.urju.automationexercise.pages.OrderPlacedPage;
 import ge.urju.automationexercise.pages.PaymentPage;
+import ge.urju.automationexercise.support.PageOpener;
 import io.qameta.allure.Step;
 
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
@@ -54,7 +55,7 @@ public class CheckoutSteps {
 
     @Step("Choose Register / Login in the prompt")
     public CheckoutSteps openLoginFromPrompt() {
-        loginPrompt.registerLoginLink().click();
+        PageOpener.openLink(page, loginPrompt.registerLoginLink());
         assertThat(loginPage.loginHeading()).isVisible();
         return this;
     }
