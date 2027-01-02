@@ -277,3 +277,41 @@ Tests use fake data and the file `src/test/resources/files/contact-attachment.tx
 | 1 | Fill in the form and click "Submit" | Empty email, qa.contact | The email field is focused as invalid, no success message is shown and the entered data is kept |
 
 **Note:** the practice site does not send this form to the server. A script on the page shows the dialog and the success message. The tests therefore check that the file is attached and not that the server received it.
+
+## UI and API hybrid
+
+These tests use the site and its public API (https://automationexercise.com/api_list) together. Accounts are deleted through the API after each test, also when the test fails.
+
+### TC-HYBRID-01: Log in with an account created through the API
+**Precondition:** An account was created with the API.
+
+| # | Step | Test data | Expected result |
+|---|---|---|---|
+| 1 | Open "Signup / Login" on the site and log in | Fake user | "Logged in as" with the user name is shown |
+| 2 | Delete the account with the API (cleanup) | | The account is deleted |
+
+### TC-HYBRID-02: The API returns an account registered on the site
+**Precondition:** The home page is open.
+
+| # | Step | Test data | Expected result |
+|---|---|---|---|
+| 1 | Register a new user on the site | Fake user | "Logged in as" with the user name is shown |
+| 2 | Get the user details by email with the API | Registered email | The response code is 200 and the name, email, company and address match the user |
+| 3 | Click "Delete Account" on the site | | The "Account Deleted!" heading is shown |
+| 4 | Get the user details by email with the API | Registered email | The response code is 404 |
+
+### TC-HYBRID-03: The Products page matches the API
+**Precondition:** The product list was read with the API.
+
+| # | Step | Test data | Expected result |
+|---|---|---|---|
+| 1 | Open the Products page | | The page shows the same names and prices as the API, in the same order |
+
+### TC-HYBRID-04: The search results match the API
+**Precondition:** The products were searched with the API.
+
+| # | Step | Test data | Expected result |
+|---|---|---|---|
+| 1 | Search for the same text on the Products page | dress | The page shows the same names and prices as the API, in the same order |
+
+**Note:** the API always answers with HTTP status 200. The real result is the `responseCode` field in the response body, so the tests check that field.

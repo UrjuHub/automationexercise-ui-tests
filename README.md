@@ -1,5 +1,7 @@
 # Automation Exercise UI Tests
 
+[![UI tests](https://github.com/UrjuHub/automationexercise-ui-tests/actions/workflows/ui-tests.yml/badge.svg?branch=main)](https://github.com/UrjuHub/automationexercise-ui-tests/actions/workflows/ui-tests.yml)
+
 UI test automation project for the practice website [automationexercise.com](https://automationexercise.com).
 Built with Java, Playwright, TestNG and Allure, using the Page Object Model with a separate steps layer.
 
@@ -11,10 +13,12 @@ This is a personal learning project. All tests run against a public practice sit
 |------|---------|
 | Java 17+ | Language |
 | Maven | Build and dependency management |
-| Playwright for Java | Browser automation |
+| Playwright for Java | Browser automation and API requests |
+| Gson | Reads JSON from the API |
 | TestNG | Test runner |
 | AssertJ | Assertions for plain values |
 | Allure | Test reports |
+| GitHub Actions | Runs the tests automatically |
 
 ## What is covered
 
@@ -28,18 +32,23 @@ This is a personal learning project. All tests run against a public practice sit
 | Authentication | Register and delete account, login, incorrect login, logout, existing email, negative login (wrong password, deleted account, invalid or empty fields) | TC-AUTH-01 to 09 |
 | Order | Login prompt at checkout, place order after registration, register while checking out, invoice download | TC-ORDER-01 to 04 |
 | Contact form | Submit with a file, cancel the confirmation, invalid or empty email | TC-CONTACT-01 to 03 |
+| UI and API hybrid | Log in with an API account, check a registered user through the API, compare products and search results | TC-HYBRID-01 to 04 |
 
 All test cases are described in [docs/test-cases.md](docs/test-cases.md).
 
 ## Project structure
 
 ```
+.github
+└── workflows
+    └── ui-tests.yml    GitHub Actions pipeline
 src
 ├── main
 │   ├── java/ge/urju/automationexercise
+│   │   ├── api         ApiClient: requests to the public API of the site
 │   │   ├── config      Reads settings from config.properties and -D options
 │   │   ├── factory     Creates the browser (chromium, firefox, webkit)
-│   │   ├── model       Test data classes: TestUser, PaymentCard, ContactMessage
+│   │   ├── model       Test data classes: TestUser, PaymentCard, ContactMessage, Product
 │   │   ├── pages       Page objects: locators only
 │   │   ├── steps       Reusable user actions and checks, with @Step for Allure
 │   │   └── support     Helpers, for example request blocking
@@ -59,8 +68,9 @@ docs
 The layers have one job each:
 
 - **Tests** describe a scenario and call steps.
-- **Steps** perform actions and checks using pages.
+- **Steps** perform actions and checks using pages or the API client.
 - **Pages** hold locators and nothing else.
+- **API client** sends requests and returns the JSON body.
 
 ## Requirements
 
@@ -131,6 +141,17 @@ mvn allure:serve
 Tests are grouped by Epic, Feature and Story, and every step is listed in the report.
 On a failure, a full-page screenshot is attached to the test.
 
+## Continuous integration
+
+The GitHub Actions workflow `.github/workflows/ui-tests.yml` runs all tests in headless Chromium:
+
+- on every pull request
+- on every push to `main`
+- manually, with the "Run workflow" button in the Actions tab
+
+Each run saves its Allure results as the `allure-results` artifact for 14 days.
+To view them, download the artifact, unpack it into `target/allure-results` and run `mvn allure:serve`.
+
 ## Notes
 
 - **Ads and heavy resources are blocked.** The site shows third-party ads (for example a Google vignette) that cover the page and break clicks.
@@ -139,10 +160,6 @@ On a failure, a full-page screenshot is attached to the test.
   Failure screenshots may not show some images because of this.
 - **The practice site can be slow.** It sometimes answers a page request after many seconds, and a few runs showed failures at the default 15 seconds that disappeared with a longer wait.
   The default timeout is therefore 45 seconds. A passing test is not slower because of this; only a real failure takes longer to report.
+- **The practice site can be overloaded.** If the home page returns a server error (HTTP 5xx), it is opened again, up to 3 attempts in total. Other failures are not retried.
 - **Test data.** Only fake data is used. No real personal data and no real payment cards. The payment card is a public test number. Each test that needs a user creates one with a unique `@example.com` email and deletes the account during the test.
 - **Isolation.** Every test starts in a fresh browser context, so tests do not depend on each other. The cart is stored in the browser session, so every test starts with an empty cart.
-
-## Planned
-
-- UI and API hybrid checks
-- GitHub Actions pipeline

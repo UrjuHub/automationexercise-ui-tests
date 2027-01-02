@@ -2,6 +2,7 @@ package ge.urju.automationexercise.steps;
 
 import com.microsoft.playwright.Download;
 import com.microsoft.playwright.Page;
+import com.microsoft.playwright.options.LoadState;
 import ge.urju.automationexercise.model.PaymentCard;
 import ge.urju.automationexercise.model.TestUser;
 import ge.urju.automationexercise.pages.CartPage;
@@ -36,6 +37,9 @@ public class CheckoutSteps {
 
     @Step("Click Proceed To Checkout")
     public CheckoutSteps proceedToCheckout() {
+        assertThat(cartPage.proceedToCheckoutButton()).isVisible();
+        // The click handler is attached by a script at the end of the page
+        page.waitForLoadState(LoadState.DOMCONTENTLOADED);
         cartPage.proceedToCheckoutButton().click();
         return this;
     }
