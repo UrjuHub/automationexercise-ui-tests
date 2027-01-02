@@ -10,6 +10,7 @@ import io.qameta.allure.Feature;
 import io.qameta.allure.Severity;
 import io.qameta.allure.SeverityLevel;
 import io.qameta.allure.Story;
+import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
 import java.util.UUID;
@@ -21,6 +22,11 @@ public class AuthTest extends BaseTest {
     private AuthSteps openHomeAndGetAuthSteps() {
         new HomeSteps(page).open();
         return new AuthSteps(page);
+    }
+
+    @DataProvider(name = "rejectedEmails")
+    public Object[][] rejectedEmails() {
+        return new Object[][]{{""}, {"qa.user"}, {"qa.user@"}};
     }
 
     @Test
@@ -81,5 +87,56 @@ public class AuthTest extends BaseTest {
         auth.startSignup("Another Name", user.email())
                 .verifySignupErrorShown();
         auth.login(user.email(), user.password()).deleteAccount();
+    }
+
+    @Test
+    @Story("Negative login")
+    @Severity(SeverityLevel.CRITICAL)
+    @Description("TC-AUTH-06: Log in with a registered email and a wrong password")
+    public void loginWithWrongPassword() {
+        TestUser user = TestUser.random();
+        AuthSteps auth = openHomeAndGetAuthSteps();
+        auth.registerNewUser(user).logout();
+        auth.login(user.email(), "WrongPassword1!")
+                .verifyLoginErrorShown();
+        auth.login(user.email(), user.password())
+                .verifyLoggedInAs(user.name())
+                .deleteAccount();
+    }
+
+    @Test
+    @Story("Negative login")
+    @Severity(SeverityLevel.NORMAL)
+    @Description("TC-AUTH-07: Log in to a deleted account")
+    public void loginToDeletedAccount() {
+        TestUser user = TestUser.random();
+        openHomeAndGetAuthSteps()
+                .registerNewUser(user)
+                .deleteAccount()
+                .openLoginPage()
+                .login(user.email(), user.password())
+                .verifyLoginErrorShown();
+    }
+
+    @Test(dataProvider = "rejectedEmails")
+    @Story("Negative login")
+    @Severity(SeverityLevel.NORMAL)
+    @Description("TC-AUTH-08: Log in with an empty or malformed email")
+    public void loginWithInvalidEmail(String email) {
+        openHomeAndGetAuthSteps()
+                .openLoginPage()
+                .login(email, "AnyPassword1!")
+                .verifyLoginEmailRejected();
+    }
+
+    @Test
+    @Story("Negative login")
+    @Severity(SeverityLevel.NORMAL)
+    @Description("TC-AUTH-09: Log in with an empty password")
+    public void loginWithEmptyPassword() {
+        openHomeAndGetAuthSteps()
+                .openLoginPage()
+                .login("qa.user@example.com", "")
+                .verifyLoginPasswordRejected();
     }
 }
